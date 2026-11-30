@@ -14,17 +14,26 @@ SELECT equipo_local, COUNT(equipo_local) AS ganados FROM partidos
 
 SELECT equipo_visitante, COUNT(equipo_visitante) AS ganados FROM partidos
 	WHERE puntos_visitante>puntos_local
-	GROUP BY equipo_visitante
+	GROUP BY equipo_visitante;
 
 SELECT eLocal.equipo_local, (eLocal.ganados +eVisit.ganados) AS ganados
 	FROM (SELECT equipo_local, COUNT(equipo_local) AS ganados FROM partidos
 		WHERE puntos_local>puntos_visitante
 		GROUP BY equipo_local) AS eLocal JOIN (SELECT equipo_visitante, COUNT(equipo_visitante) AS ganados FROM partidos
 		WHERE puntos_visitante>puntos_local
-		GROUP BY equipo_visitante) AS eVisit ON eLocal.equipo_local=eVisit.equipo_visitante
+		GROUP BY equipo_visitante) AS eVisit ON eLocal.equipo_local=eVisit.equipo_visitante;
 
 SELECT * FROM (SELECT equipo_local, COUNT(equipo_local) AS ganados FROM partidos
 		WHERE puntos_local>puntos_visitante
 		GROUP BY equipo_local) AS eLocal JOIN (SELECT equipo_visitante, COUNT(equipo_visitante) AS ganados FROM partidos
 		WHERE puntos_visitante>puntos_local
-		GROUP BY equipo_visitante) AS eVisit ON eLocal.equipo_local=eVisit.equipo_visitante
+		GROUP BY equipo_visitante) AS eVisit ON eLocal.equipo_local=eVisit.equipo_visitante;
+
+
+SELECT equipo, COUNT(equipo) AS ganados FROM
+(SELECT equipo_local equipo FROM partidos
+	WHERE puntos_local>puntos_visitante
+UNION ALL
+SELECT equipo_visitante FROM partidos
+	WHERE puntos_visitante>puntos_local) AS t1
+	GROUP BY equipo;
